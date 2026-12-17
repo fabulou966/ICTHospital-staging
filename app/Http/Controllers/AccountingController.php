@@ -172,7 +172,7 @@ return View('app.accounting', compact('accounting'));
 	{
 		$rules = [
 			'name'   => 'required',
-			'amount' => 'required|between:0,99.99',
+			'amount' => 'required|numeric|min:0|max:1000000000',
 			'date'   => 'required'
 
 		];
@@ -269,7 +269,7 @@ return View('app.accounting', compact('accounting'));
 	{
 		$rules = [
 			'name' => 'required',
-			'amount' => 'required|between:0,99.99',
+			'amount' => 'required|numeric|min:0|max:1000000000',
 			'date'   => 'required'
 
 		];
@@ -310,7 +310,7 @@ return View('app.accounting', compact('accounting'));
 	{
 		$rules = [
 			'name'   => 'required',
-			'amount' => 'required|between:0,99.99',
+			'amount' => 'required|numeric|min:0|max:1000000000',
 			'date'   => 'required'
 		];
 		$validator = \Validator::make($request->all(), $rules);
@@ -403,7 +403,7 @@ return View('app.accounting', compact('accounting'));
 	{
 		$rules = [
 			'name'   => 'required',
-			'amount' => 'required|between:0,99.99',
+			'amount' => 'required|numeric|min:0|max:1000000000',
 			'date'   => 'required'
 
 		];

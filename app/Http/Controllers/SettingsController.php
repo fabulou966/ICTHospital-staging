@@ -49,8 +49,8 @@ class SettingsController extends BaseController
 			//'email' => 'required',
 			'desc' => 'required',
 			'cpassword' => 'required',
-			'npassword' => 'required|min:8',
-			'cnpassword' => 'required|same:npassword'
+			'npassword' => $request->isMethod('post') && !$request->input('id') ? 'required|min:8' : 'nullable|min:8',
+			'cnpassword' => $request->isMethod('post') && !$request->input('id') ? 'required|same:npassword' : 'required'
 
 
 		];
