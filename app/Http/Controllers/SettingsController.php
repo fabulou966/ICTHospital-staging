@@ -9,9 +9,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Redirect;
 
-class SettingsController extends BaseController 
+class SettingsController extends BaseController
 {
-	public function __construct() 
+	public function __construct()
 	{
 		/*$this->beforeFilter('csrf', array('on'=>'post'));
 		$this->beforeFilter('auth', array('only'=>array('save','index')));*/
@@ -39,6 +39,9 @@ class SettingsController extends BaseController
 	*/
 	public function save(Request $request)
 	{
+		// Only act on the authenticated user, ignore any posted 'id'
+		$user = Auth::user();
+
 		$rules=[
 			'firstname' => 'required',
 			'lastname' => 'required',
@@ -46,8 +49,8 @@ class SettingsController extends BaseController
 			//'email' => 'required',
 			'desc' => 'required',
 			'cpassword' => 'required',
-			'npassword' => 'required',
-			'cnpassword' => 'required'
+			'npassword' => 'required|min:8',
+			'cnpassword' => 'required|same:npassword'
 
 
 		];
@@ -57,35 +60,25 @@ class SettingsController extends BaseController
 			return Redirect::to('/settings')->withinput($request->all())->withErrors($validator);
 		}
 		else {
-			if ($request->input('npassword') == $request->input('cnpassword')) {
-
-				// $u = User::select('*')->where('password',Hash::make($request->input('cpassword')))->first();
-				//return Hash::make($request->input('cpassword'));
-				//if(count($u)>0) {
-				$user = User::find($request->input('id'));
+			// Verify current password before allowing change
+			if (Hash::check($request->input('cpassword'), $user->password)) {
 				$user->firstname = $request->input('firstname');
 				$user->lastname = $request->input('lastname');
-				//  $user->login = $request->input('login');
+				//$user->login = $request->input('login');
 				//$user->desc = $request->input('desc');
-				// $user->email = $request->input('email');
+				//$user->email = $request->input('email');
 				$user->password = Hash::make($request->input('npassword'));
 				$user->save();
 
 				return Redirect::to('/settings')->with('success', 'Settings is changed please relogin the site.');
-					/*}
-					else
-					{
-					$errorMessages = new Illuminate\Support\MessageBag;
-					$errorMessages->add('notmatch', 'Current Password did not match!');
-					return Redirect::to('/settings')->withErrors($errorMessages);
-				}*/
 			}else{
 				$errorMessages = new Illuminate\Support\MessageBag;
-				$errorMessages->add('notmatch', 'New Password and confirm password did not match!');
+				$errorMessages->add('notmatch', 'Current Password did not match!');
 				return Redirect::to('/settings')->withErrors($errorMessages);
 			}
 		}
 	}
+
 
 	public function get_schedule()
 	{
@@ -95,7 +88,7 @@ class SettingsController extends BaseController
 			$schedule=new Schedule;
 			$schedule->date = "";
 			$schedule->time = "";
-		
+
 		}
 		$datee=date('F');
 		$year= date('Y');
@@ -114,14 +107,14 @@ class SettingsController extends BaseController
 		}
 		else{
 			   $time =  date("H:i", strtotime($request->input('time')));
-			   
-				DB::table("cronschedule")->delete();
-				$schedule=new Schedule;
-				$schedule->date = $request->input('date');
-				$schedule->time = $time;
-				$schedule->save();
-				return Redirect::to('/schedule')->with("success", "Schedule Created Succesfully.");
-			}
+
+			DB::table("cronschedule")->delete();
+			$schedule=new Schedule;
+			$schedule->date = $request->input('date');
+			$schedule->time = $time;
+			$schedule->save();
+			return Redirect::to('/schedule')->with("success", "Schedule Created Succesfully.");
+		}
 	}
 
 

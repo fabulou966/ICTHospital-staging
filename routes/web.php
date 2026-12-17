@@ -58,7 +58,7 @@ Route::get('/session', [UsersController::class, 'session']);
 Route::group(['middleware' => ['web', 'activity']], function () {
     Route::get('/', [HomeController::class, 'index'])->name("login");
     Route::get('/dashboard/', [DashboardController::class, 'index']);
-    Route::post('/users/login', [UsersController::class, 'postSignin']);
+    Route::post('/users/login', [UsersController::class, 'postSignin'])->middleware('throttle:5,1');
     Route::get('/verification_code', [UsersController::class, 'codeverify']);
     // One-time codes: at most 5 guesses a minute per client, so the code space can't be walked.
     Route::post('/users/code_check', [UsersController::class, 'code_check'])->middleware('throttle:5,1');
@@ -71,7 +71,9 @@ Route::group(['middleware' => ['web', 'activity']], function () {
 // the role grants or expose branch credentials, so it needs a signed-in Admin.
 // None of it may move back into the group above, which has no auth.
 Route::group(['middleware' => ['auth', 'admin', 'activity']], function () {
-    Route::get('/login/{user_id}', [UsersController::class, 'dologin']);
+    // Impersonation: restrict to Admin group, require POST (not GET), and log the action
+    Route::post('/login/{user_id}', [UsersController::class, 'dologin'])->middleware('can:impersonate');
+    Route::get('/login/{user_id}', [UsersController::class, 'dologin'])->denies();
     Route::get('/branches', [InstituteController::class, 'branches']);
     Route::post('/branch', [InstituteController::class, 'createbranch']);
     Route::get('/users', [UsersController::class, 'show']);

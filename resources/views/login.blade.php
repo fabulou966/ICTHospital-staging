@@ -68,7 +68,7 @@
                 <li><i class="fas fa-file-invoice-dollar"></i> Billing, cash closing and doctor share</li>
             </ul>
         </div>
-        <small>ICTHospital by ICT Innovations</small>
+        <small>Based on ICTHospital by ICT Innovations</small>
     </aside>
 
     <main class="ih-main">

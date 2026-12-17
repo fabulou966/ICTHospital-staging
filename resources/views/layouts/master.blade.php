@@ -400,10 +400,10 @@ table i {
                             <div class="logo d-block d-lg-none">
 
                                 <a class="js-arrow" href="#">
-                                    @if(Session::get('inName')=='' || Session::get('inName')=='ICTHospital')
+                                    @if(centreName()==='' || centreName()=='ICTHospital')
                                     <img src="{{ asset('img/brand/icthospital-logo.svg') }}" alt="ICTHospital" style="height:34px" />
                                     @else
-                                      <h2>{{Session::get('inName')}}</h2>
+                                      <h2>{{centreName()}}</h2>
                                     @endif
                                 </a>
                             </div>
@@ -684,7 +684,7 @@ table i {
                           <div class="row">
                             <div class="col-md-12">
                                 <div class="copyright">
-                                   <p class="col-md-9 col-sm-9 col-xs-12 copyright"> <a href="#" target="_blank">{{Session::get('inName')}}</a> &copy;<?php echo date("Y");?> Based on ICTHospital by ICT Innovations (GPL-3.0)</p>
+                                   <p class="col-md-9 col-sm-9 col-xs-12 copyright"> <a href="#" target="_blank">{{centreName()}}</a> &copy;<?php echo date("Y");?> Based on ICTHospital by ICT Innovations (GPL-3.0)</p>
                                     <p class="col-md-3 col-sm-3 col-xs-12 powered-by">Developed by:
                                     <a href="https://www.ictinnovations.com/" target="_blank" rel="noopener">ICT Innovations</a></p>
                                 </div>
