@@ -10,7 +10,7 @@
       Licensed under the GNU General Public License v3.0.
     --}}
     <meta charset="utf-8">
-    <title>Sign in · {{ $institute->name ?? 'ICTHospital' }}</title>
+    <title>Sign in · {{ centreName() }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/svg+xml" href="{{ asset('img/brand/icthospital-mark.svg') }}">
@@ -75,7 +75,7 @@
         <div class="ih-card">
             <img class="ih-mobile-logo" src="{{ asset('img/brand/icthospital-logo.svg') }}" alt="ICTHospital">
             <h2>Sign in</h2>
-            <p class="ih-sub">Welcome to {{ $institute->name ?? 'ICTHospital' }}. Use your staff account.</p>
+            <p class="ih-sub">Welcome to {{ centreName() }}. Use your staff account.</p>
 
             @if (Session::get('message'))
                 <div class="ih-alert ok"><i class="fas fa-check-circle"></i><span>{{ Session::get('message') }}</span></div>
@@ -101,7 +101,7 @@
                 <button type="submit" class="ih-btn">Sign in</button>
             </form>
 
-            <div class="ih-foot">&copy; {{ date('Y') }} {{ $institute->name ?? 'ICTHospital' }} · Developed by <a href="https://www.ictinnovations.com/" target="_blank" rel="noopener">ICT Innovations</a></div>
+            <div class="ih-foot">&copy; {{ date('Y') }} {{ centreName() }} · Developed by <a href="https://www.ictinnovations.com/" target="_blank" rel="noopener">ICT Innovations</a><br><small>Based on ICTHospital by ICT Innovations (GPL-3.0)</small></div>
         </div>
     </main>
 </div>

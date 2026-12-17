@@ -111,3 +111,11 @@ if (! function_exists('getrefralindfo')) {
 if (! function_exists('getinstitueinfo')) {
 }
 
+if (! function_exists('centreName')) {
+    function centreName()
+    {
+        $institute = \App\Models\Institute::select('name')->first();
+        return $institute && $institute->name ? $institute->name : 'ICTHospital';
+    }
+}
+
